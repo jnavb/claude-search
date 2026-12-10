@@ -2,6 +2,15 @@
 
 A Spotlight-style search bar for past Claude Code sessions. Keyword search (SQLite FTS5) over every transcript in `~/.claude/projects`, re-ranked by [TypeSafe Jev](https://docs.typesafe.ai). Enter jumps to the tmux pane where the session is running; otherwise it copies the command that resumes it.
 
+![ClaudeSearch finding a session from a vague description](docs/screenshot.png)
+
+## Requirements
+
+- macOS 15 or later on Apple Silicon (`build.sh` targets arm64)
+- Xcode Command Line Tools (`xcode-select --install`) for `swiftc`
+- [tmux](https://github.com/tmux/tmux), only for jumping to a running session
+- A TypeSafe API key, optional: without one you get keyword search only
+
 ## Install
 
 ```sh
@@ -42,3 +51,7 @@ $B --snapshot /tmp/p.png --query tmux # render the panel to a PNG (add --appeara
 $B --eval eval/example.tsv            # where the expected session ranks, per query, keyword vs Jev
                                       # format: <session-id-prefix[,…]><TAB><query>, one per line
 ```
+
+## Disclaimer
+
+ClaudeSearch is an independent project. It is not affiliated with, endorsed by or sponsored by Anthropic. "Claude" and "Claude Code" are trademarks of Anthropic.
