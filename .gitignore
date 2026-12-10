@@ -1,0 +1,4 @@
+build/
+.DS_Store
+eval/*.tsv
+!eval/example.tsv
